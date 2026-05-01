@@ -1,0 +1,46 @@
+from selenium.webdriver import Chrome, ChromeOptions
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.support.ui import Select
+opts= ChromeOptions()
+opts.add_experimental_option('detach', True)
+from time import sleep
+
+driver=Chrome(opts)
+
+driver.get("https://demowebshop.tricentis.com/")
+sleep(2)
+driver.find_element("xpath","//a[text()='Register']").click()
+sleep(2)
+driver.find_element("id","gender-male").click()
+sleep(2)
+driver.find_element("id","FirstName").send_keys("sachin")
+sleep(2)
+driver.find_element("id","LastName").send_keys("Taj")
+sleep(2)
+driver.find_element("id","Email").send_keys("hjjfjjfhd@gmail.com")
+sleep(2)
+driver.find_element("id","Password").send_keys("sachin")
+sleep(2)
+driver.find_element("id","ConfirmPassword").send_keys("sachin")
+sleep(2)
+driver.find_element("id","register-button").click()
+sleep(2)
+driver.find_element("xpath","(//a[@href='/computers'])[3]").click()
+sleep(2)
+driver.find_element("xpath","(//a[@href='/desktops'])[3]").click()
+sleep(2)
+driver.find_element("xpath","(//input[@value='Add to cart'])[1]").click()
+sleep(2)
+driver.find_element("id","product_attribute_72_5_18_52").click()
+sleep(2)
+driver.find_element("id","product_attribute_72_6_19_91").click()
+sleep(2)
+driver.find_element("id","product_attribute_72_6_19_91").click()
+sleep(2)
+driver.find_element("id","product_attribute_72_8_30_94").click()
+sleep(2)
+driver.find_element("link text","Shopping cart").click()
+sleep(2)
+driver.close()
